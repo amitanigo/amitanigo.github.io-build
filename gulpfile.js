@@ -9,8 +9,6 @@ const plumber      = require('gulp-plumber');
 const notify       = require('gulp-notify');
 const imagemin     = require('gulp-imagemin');
 const pngquant     = require('imagemin-pngquant');
-const postcss      = require('gulp-postcss');
-const autoprefixer = require('autoprefixer');
 const source       = require('vinyl-source-stream');
 const browserify   = require('browserify');
 const babelify     = require('babelify');
@@ -40,14 +38,16 @@ const paths = {
  * Sass
  */
 function scss() {
-  return gulp.src(paths.rootDir + '/src/styles/**/*.scss')
+  return gulp.src([
+      paths.rootDir + '/src/styles/**/*.scss',
+      '!' + paths.rootDir + '/src/styles/**/_*.scss'
+    ])
     .pipe(plumber({
       errorHandler: notify.onError('Error: <%= error.message %>')
     }))
     .pipe(sourcemaps.init())
     .pipe(bulkSass())
     .pipe(sass({ outputStyle: 'expanded' }).on('error', sass.logError))
-    .pipe(postcss([ autoprefixer() ]))
     .pipe(sourcemaps.write('./'))
     .pipe(gulp.dest(paths.rootDir + '/css'));
 }
