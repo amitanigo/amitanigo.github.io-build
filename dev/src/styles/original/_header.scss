@@ -36,6 +36,31 @@
 }
 
 
+.header-notice {
+  display: block;
+  margin: 1rem 0 0;
+  padding: 2rem 1rem;
+  border-left: 3px solid $color--black;
+  background-color: $bgcolor--grey;
+  font-size: 2rem;
+  line-height: 1.6;
+
+  &__link {
+    color: $color--black;
+    text-decoration: none;
+
+    &::after {
+      content: ' →';
+      font-size: 2rem;
+    }
+
+    &:hover {
+      text-decoration: underline;
+      opacity: 0.7;
+    }
+  }
+}
+
 @media screen and (min-width: 980px) {
   .header-logo {
     width: 200px;
